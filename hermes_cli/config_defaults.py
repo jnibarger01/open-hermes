@@ -2690,6 +2690,36 @@ DEFAULT_CONFIG = {
         "done_sub_retention_days": 30,
     },
 
+    # Supervisor — read-first estate observer (hermes supervisor ...).
+    "supervisor": {
+        # Absolute Git repository roots inspected by the collector's bounded
+        # worktree probes. Repeatable via `hermes supervisor --repository`;
+        # entries here persist the same set in config.
+        "repositories": [],
+        # The installed 15-minute no-agent watchdog runs observation-only by
+        # default. These switches opt the scheduled run into the bounded MCP
+        # capability probe / exact-branch GitHub PR probe, which can create
+        # network or process activity every 15 minutes. Keep false unless you
+        # have reviewed that cost.
+        "watchdog_probe_mcp": False,
+        "watchdog_probe_github": False,
+        # Staleness thresholds (seconds) used by the deterministic detectors.
+        "heartbeat_stale_seconds": 900,
+        "running_stale_seconds": 1800,
+        "review_stale_seconds": 86400,
+        "ready_stale_seconds": 86400,
+        # Recovery ceiling per incident for the single governed executor.
+        "max_recovery_attempts": 1,
+        # ACS proposal routing. The bearer token is read from the env var
+        # named by token_env (secrets stay in .env); an empty base_url falls
+        # back to the documented local ACS endpoint.
+        "acs": {
+            "base_url": "",
+            "token_env": "ACS_GATEWAY_TOKEN",
+            "actor": "hermes-supervisor",
+        },
+    },
+
     # execute_code settings — controls the tool used for programmatic tool calls.
     "code_execution": {
         # Execution mode:

@@ -479,6 +479,7 @@ from hermes_cli.subcommands.acp import build_acp_parser
 from hermes_cli.subcommands.tools import build_tools_parser
 from hermes_cli.subcommands.insights import build_insights_parser
 from hermes_cli.subcommands.monitoring import build_monitoring_parser
+from hermes_cli.subcommands.supervisor import build_supervisor_parser
 from hermes_cli.subcommands.skills import build_skills_parser
 from hermes_cli.subcommands.pairing import build_pairing_parser
 from hermes_cli.subcommands.plugins import build_plugins_parser
@@ -12355,6 +12356,13 @@ def cmd_monitoring(args):
     sys.exit(2)
 
 
+def cmd_supervisor(args):
+    """Observe and classify Hermes estate health."""
+    from hermes_cli.supervisor import supervisor_command
+
+    return supervisor_command(args)
+
+
 def cmd_skills(args):
     # Route 'config' action to skills_config module
     if getattr(args, "skills_action", None) == "config":
@@ -13882,6 +13890,7 @@ def main():
     # =========================================================================
     build_insights_parser(subparsers, cmd_insights=cmd_insights)
     build_monitoring_parser(subparsers, cmd_monitoring=cmd_monitoring)
+    build_supervisor_parser(subparsers, cmd_supervisor=cmd_supervisor)
 
     # =========================================================================
     # claw command  (parser built in hermes_cli/subcommands/claw.py)
