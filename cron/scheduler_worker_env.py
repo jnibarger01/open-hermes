@@ -37,6 +37,15 @@ def pin_hermes_tree_on_pythonpath(worker_env: dict, repo_root: Path) -> dict:
     root = str(repo_root)
     if _installed_purelib() == Path(root).resolve():
         return worker_env
+    entries = [root]
+    try:
+        from pm.environments import selected_venv, site_packages
+        venv = selected_venv(repo_root)
+        venv_site_packages = site_packages(venv)
+        if venv_site_packages.is_dir():
+            entries.append(str(venv_site_packages))
+    except Exception:
+        pass
     existing = [e for e in worker_env.get("PYTHONPATH", "").split(os.pathsep) if e]
-    worker_env["PYTHONPATH"] = os.pathsep.join(dict.fromkeys([root, *existing]))
+    worker_env["PYTHONPATH"] = os.pathsep.join(dict.fromkeys([*entries, *existing]))
     return worker_env
